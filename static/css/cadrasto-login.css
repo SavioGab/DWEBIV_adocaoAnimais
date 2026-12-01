@@ -1,0 +1,351 @@
+/* =========================
+   LOGIN
+========================= */
+
+.pagina-login {
+    margin: 0;
+    background-color: #edf3f1;
+}
+
+
+/* Área do login */
+
+.login-container {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+
+/* Card branco */
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    min-height: 520px;
+
+    background-color: #ffffff;
+
+    border-radius: 12px;
+
+    padding: 45px 45px 35px;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+}
+
+
+/* Logo */
+
+.login-logo {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-bottom: 35px;
+}
+
+.login-logo span {
+    font-size: 38px;
+}
+
+.login-logo strong {
+    font-size: 24px;
+
+    color: #171717;
+}
+
+
+/* Título */
+
+.login-card h1 {
+    font-size: 25px;
+
+    text-align: center;
+
+    margin: 0 0 8px;
+
+    color: #111;
+}
+
+.login-subtitulo {
+    font-size: 14px;
+
+    text-align: center;
+
+    color: #555;
+
+    margin: 0 0 32px;
+}
+
+
+/* Campos */
+
+.campo-login {
+    margin-bottom: 20px;
+}
+
+.campo-login label {
+    display: block;
+
+    font-size: 14px;
+
+    margin-bottom: 7px;
+
+    color: #222;
+}
+
+.campo-login input {
+    width: 100%;
+
+    height: 45px;
+
+    padding: 0 13px;
+
+    border: 1px solid #cfcfcf;
+
+    border-radius: 6px;
+
+    font-size: 14px;
+
+    color: #333;
+
+    outline: none;
+
+    box-sizing: border-box;
+}
+
+.campo-login input:focus {
+    border-color: #3b9275;
+}
+
+
+/* Campo da senha */
+
+.senha-container {
+    position: relative;
+}
+
+.senha-container input {
+    padding-right: 40px;
+}
+
+.olho {
+    position: absolute;
+
+    right: 13px;
+
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    font-size: 16px;
+
+    color: #333;
+
+    cursor: pointer;
+}
+
+
+/* Botão */
+
+.botao-entrar {
+    
+    width: 100%;
+
+    height: 45px;
+
+    margin-top: 10px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background-color: #3b9275;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.botao-entrar:hover {
+    background-color: #327c63;
+}
+
+
+/* Esqueci minha senha */
+
+.esqueci-senha {
+    display: block;
+
+    text-align: center;
+
+    margin-top: 20px;
+
+    color: #285d4d;
+
+    font-size: 13px;
+
+    text-decoration: underline;
+}
+
+
+/* Criar conta */
+
+.criar-conta {
+    text-align: center;
+
+    margin-top: 55px;
+
+    font-size: 13px;
+
+    color: #222;
+}
+
+.criar-conta a {
+    color: #285d4d;
+
+    font-weight: bold;
+
+    text-decoration: underline;
+}
+
+
+.login-container {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: clamp(20px, 5vw, 50px);
+}
+
+.login-card {
+    width: min(100%, 430px);
+
+    padding: clamp(25px, 5vw, 45px);
+
+    background-color: white;
+    border-radius: 12px;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.10);
+}
+
+.login-card h1 {
+    font-size: clamp(22px, 2.5vw, 25px);
+}
+
+.campo-login input {
+    width: 100%;
+    height: clamp(42px, 4vw, 48px);
+}
+
+
+/* =========================
+   CADASTRO
+========================= */
+
+.cadastro-card {
+    max-width: 480px;
+}
+
+.cadastro-card .login-logo {
+    margin-bottom: 28px;
+}
+
+.cadastro-card .login-subtitulo {
+    margin-bottom: 25px;
+}
+
+.cadastro-card .campo-login {
+    margin-bottom: 16px;
+}
+
+.cadastro-card .botao-entrar {
+    margin-top: 8px;
+}
+
+.cadastro-card .criar-conta {
+    margin-top: 25px;
+}
+
+.olho {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    padding: 5px;
+}
+
+
+
+
+/* Responsividade */
+
+@media (max-width: 500px) {
+
+    .cadastro-card {
+        max-width: 100%;
+    }
+
+}
+
+.botao-voltar {
+    position: absolute;
+    top: 25px;
+    left: 30px;
+
+    display: inline-block;
+
+    padding: 9px 16px;
+
+    background-color: white;
+    color: #2f5d50;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+    transition: 0.2s;
+}
+
+.botao-voltar:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+@media (max-width: 500px) {
+
+    .botao-voltar {
+        top: 15px;
+        left: 18px;
+
+        padding: 8px 13px;
+
+        font-size: 15px;
+    }
+
+}

@@ -1,0 +1,264 @@
+
+/* ========================================
+   CADASTRO DE ANIMAL - ADOTAPET
+======================================== */
+
+.pagina-doar-animal {
+    margin: 0;
+    min-height: 100vh;
+    background: #f5f8f6;
+    color: #333;
+    font-family: Arial, sans-serif;
+}
+
+/* CABEÇALHO */
+
+.cabecalho-doacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+.cabecalho-doacao .logo-adotapet {
+    color: #3b9275;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.botao-voltar {
+    color: #3b9275;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* CONTEÚDO PRINCIPAL */
+
+.container-doacao {
+    width: 90%;
+    max-width: 950px;
+    margin: 45px auto;
+}
+
+/* INTRODUÇÃO */
+
+.introducao-doacao {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.introducao-doacao h1 {
+    color: #286d56;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.introducao-doacao p {
+    color: #777;
+    font-size: 16px;
+}
+
+/* INDICADORES DAS ETAPAS */
+
+.etapas-doacao {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+.etapa {
+    flex: 1;
+    min-width: 125px;
+    padding: 14px 10px;
+    border-radius: 10px;
+    background: #e5ece8;
+    color: #777;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.etapa.ativa {
+    background: #3b9275;
+    color: #ffffff;
+}
+
+.etapa.concluida {
+    background: #d1e9dd;
+    color: #286d56;
+}
+
+/* FORMULÁRIO */
+
+#formulario-doacao {
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.etapa-formulario h2 {
+    color: #286d56;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.etapa-formulario > p {
+    color: #888;
+    margin-bottom: 28px;
+}
+
+/* CAMPOS */
+
+.campo-formulario {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.campo-formulario label {
+    margin-bottom: 9px;
+    font-weight: bold;
+    color: #444;
+}
+
+.campo-formulario input,
+.campo-formulario select,
+.campo-formulario textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #d8e1dc;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #333;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus,
+.campo-formulario textarea:focus {
+    border-color: #3b9275;
+    box-shadow: 0 0 0 3px rgba(59, 146, 117, 0.12);
+}
+
+.campo-formulario textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* PERSONALIDADE */
+
+.opcoes-personalidade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.opcoes-personalidade label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #d8e1dc;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.opcoes-personalidade input {
+    accent-color: #3b9275;
+}
+
+/* FOTOS */
+
+#fotos {
+    padding: 15px;
+    background: #f8faf9;
+}
+
+#previsualizacao-fotos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* BOTÕES */
+
+.botoes-etapas {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.botoes-etapas button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 9px;
+    background: #3b9275;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.botoes-etapas button:hover {
+    background: #286d56;
+}
+
+.botoes-etapas button:disabled {
+    background: #cbd5cf;
+    cursor: not-allowed;
+}
+
+/* ACESSIBILIDADE E RESPONSIVIDADE */
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 650px) {
+
+    .cabecalho-doacao {
+        padding: 18px 5%;
+    }
+
+    .container-doacao {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .introducao-doacao h1 {
+        font-size: 24px;
+    }
+
+    #formulario-doacao {
+        padding: 22px 17px;
+    }
+
+    .etapas-doacao {
+        justify-content: flex-start;
+    }
+
+    .etapa {
+        flex: 0 0 145px;
+    }
+
+    .opcoes-personalidade {
+        grid-template-columns: 1fr;
+    }
+
+    .botoes-etapas button {
+        padding: 12px 17px;
+    }
+}
