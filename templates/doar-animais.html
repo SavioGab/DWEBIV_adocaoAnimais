@@ -36,12 +36,11 @@
         </section>
 
         <nav class="etapas-doacao" aria-label="Etapas do cadastro">
-            <div class="etapa ativa">1. Informações básicas</div>
-            <div class="etapa">2. Saúde</div>
-            <div class="etapa">3. Personalidade</div>
-            <div class="etapa">4. Convivência</div>
-            <div class="etapa">5. Descrição e fotos</div>
-        </nav>
+    <button type="button" class="etapa ativa">1. Informações básicas</button>
+    <button type="button" class="etapa">2. Saúde</button>
+    <button type="button" class="etapa">3. Personalidade</button>
+    <button type="button" class="etapa">4. Descrição e fotos</button>
+</nav>
 
         <form id="formulario-doacao">
 
@@ -107,7 +106,7 @@
                         <option value="pequeno">Pequeno</option>
                         <option value="medio">Médio</option>
                         <option value="grande">Grande</option>
-                        <option value="nao_se_aplica">Não se aplica</option>
+                        <option value="nao_sei_informar">Não sei informar</option>
                     </select>
                 </div>
 
@@ -136,7 +135,7 @@
                     <label for="vacinado">É vacinado?</label>
 
                     <select id="vacinado" name="vacinado">
-                        <option value="nao_informado">Não informado</option>
+                        <option value="nao_sei">Não sei informar</option>
                         <option value="sim">Sim</option>
                         <option value="nao">Não</option>
                     </select>
@@ -146,7 +145,7 @@
                     <label for="castrado">É castrado?</label>
 
                     <select id="castrado" name="castrado">
-                        <option value="nao_informado">Não informado</option>
+                        <option value="nao_sei">Não sei informar</option>
                         <option value="sim">Sim</option>
                         <option value="nao">Não</option>
                     </select>
@@ -156,7 +155,7 @@
                     <label for="alergias">Possui alergias?</label>
 
                     <select id="alergias" name="alergias">
-                        <option value="nao_informado">Não informado</option>
+                        <option value="nao_sei">Não sei informar</option>
                         <option value="sim">Sim</option>
                         <option value="nao">Não</option>
                     </select>
@@ -198,113 +197,120 @@
 
             </section>
 
-            <!-- ETAPA 3: PERSONALIDADE -->
-            <section class="etapa-formulario">
+           <!-- ETAPA 3: PERSONALIDADE E CONVIVÊNCIA -->
+<section class="etapa-formulario">
 
-                <h2>Personalidade</h2>
+    <h2>Personalidade e convivência</h2>
 
-                <p>Como é o comportamento do animal?</p>
+    <p>Conte como é o comportamento do animal e com quem ele consegue conviver.</p>
 
-                <div class="opcoes-personalidade">
+    <h3>Personalidade</h3>
 
-                    <label>
-                        <input type="checkbox" name="personalidade" value="calmo">
-                        Calmo
-                    </label>
+    <p>Selecione as características que combinam com o animal.</p>
 
-                    <label>
-                        <input type="checkbox" name="personalidade" value="energetico">
-                        Energético
-                    </label>
+    <div class="opcoes-personalidade">
 
-                    <label>
-                        <input type="checkbox" name="personalidade" value="carinhoso">
-                        Carinhoso
-                    </label>
+        <label>
+            <input type="checkbox" name="personalidade" value="calmo">
+            Calmo
+        </label>
 
-                    <label>
-                        <input type="checkbox" name="personalidade" value="brincalhao">
-                        Brincalhão
-                    </label>
+        <label>
+            <input type="checkbox" name="personalidade" value="energetico">
+            Energético
+        </label>
 
-                    <label>
-                        <input type="checkbox" name="personalidade" value="timido">
-                        Tímido
-                    </label>
+        <label>
+            <input type="checkbox" name="personalidade" value="carinhoso">
+            Carinhoso
+        </label>
 
-                    <label>
-                        <input type="checkbox" name="personalidade" value="sociavel">
-                        Sociável
-                    </label>
+        <label>
+            <input type="checkbox" name="personalidade" value="brincalhao">
+            Brincalhão
+        </label>
 
-                    <label>
-                        <input type="checkbox" name="personalidade" value="independente">
-                        Independente
-                    </label>
+        <label>
+            <input type="checkbox" name="personalidade" value="timido">
+            Tímido
+        </label>
 
-                </div>
+        <label>
+            <input type="checkbox" name="personalidade" value="sociavel">
+            Sociável
+        </label>
 
-            </section>
+        <label>
+            <input type="checkbox" name="personalidade" value="independente">
+            Independente
+        </label>
 
-            <!-- ETAPA 4: CONVIVÊNCIA -->
-            <section class="etapa-formulario">
+    </div>
 
-                <h2>Convivência</h2>
+    <div class="campo-formulario">
+        <label for="descricao-personalidade">
+            Conte mais sobre a personalidade do animal *
+        </label>
 
-                <p>Com quem o animal consegue conviver?</p>
+        <textarea
+            id="descricao-personalidade"
+            name="descricao_personalidade"
+            placeholder="Ex.: É muito carinhoso, gosta de brincar e adora receber atenção..."
+            required></textarea>
+    </div>
 
-                <div class="campo-formulario">
-                    <label for="criancas">Convive bem com crianças?</label>
+    <hr>
 
-                    <select id="criancas" name="criancas">
-                        <option value="nao_informado">Não informado</option>
-                        <option value="sim">Sim</option>
-                        <option value="nao">Não</option>
-                    </select>
-                </div>
+    <h3>Convivência</h3>
 
-                <div class="campo-formulario">
-                    <label for="caes">Convive bem com outros cães?</label>
+    <p>Marque as opções com as quais o animal consegue conviver bem.</p>
 
-                    <select id="caes" name="caes">
-                        <option value="nao_informado">Não informado</option>
-                        <option value="sim">Sim</option>
-                        <option value="nao">Não</option>
-                    </select>
-                </div>
+    <div class="opcoes-convivencia">
 
-                <div class="campo-formulario">
-                    <label for="gatos">Convive bem com gatos?</label>
+        <label>
+            <input type="checkbox" name="convivencia" value="criancas">
+            Convive bem com crianças
+        </label>
 
-                    <select id="gatos" name="gatos">
-                        <option value="nao_informado">Não informado</option>
-                        <option value="sim">Sim</option>
-                        <option value="nao">Não</option>
-                    </select>
-                </div>
+        <label>
+            <input type="checkbox" name="convivencia" value="caes">
+            Convive bem com outros cães
+        </label>
 
-                <div class="campo-formulario">
-                    <label for="outros-animais">Convive bem com outros animais?</label>
+        <label>
+            <input type="checkbox" name="convivencia" value="gatos">
+            Convive bem com gatos
+        </label>
 
-                    <select id="outros-animais" name="outros_animais">
-                        <option value="nao_informado">Não informado</option>
-                        <option value="sim">Sim</option>
-                        <option value="nao">Não</option>
-                    </select>
-                </div>
+        <label>
+            <input type="checkbox" name="convivencia" value="outros_animais">
+            Convive bem com outros animais
+        </label>
 
-                <div class="campo-formulario">
-                    <label for="estranhos">Como reage a pessoas desconhecidas?</label>
+        <label>
+            <input type="checkbox" name="convivencia" value="desconhecidos">
+            Convive bem com pessoas desconhecidas
+        </label>
 
-                    <select id="estranhos" name="estranhos">
-                        <option value="nao_informado">Não informado</option>
-                        <option value="sociavel">Sociável</option>
-                        <option value="timido">Tímido</option>
-                        <option value="desconfiado">Desconfiado</option>
-                    </select>
-                </div>
+        <label>
+            <input type="checkbox" name="convivencia" value="nao_sei_informar" id="convivencia-nao-sei">
+            Não sei informar
+        </label>
 
-            </section>
+    </div>
+
+    <div class="campo-formulario">
+        <label for="observacoes-convivencia">
+            Observações sobre a convivência
+        </label>
+
+        <textarea
+            id="observacoes-convivencia"
+            name="observacoes_convivencia"
+            placeholder="Conte algum detalhe importante sobre a convivência do animal..."></textarea>
+    </div>
+
+</section>
 
             <!-- ETAPA 5: DESCRIÇÃO E FOTOS -->
             <section class="etapa-formulario">
@@ -337,6 +343,14 @@
                         name="informacoes_extras"
                         placeholder="Alguma outra informação importante?"></textarea>
                 </div>
+                <div class="campo-formulario">
+    <label for="motivo-doacao">Motivo da doação</label>
+
+    <textarea
+        id="motivo-doacao"
+        name="motivo_doacao"
+        placeholder="Se desejar, conte por que está procurando um novo lar para o animal..."></textarea>
+</div>
 
             </section>
 

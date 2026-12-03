@@ -75,6 +75,9 @@ def pagina_login():
 def pagina_animais():
     return render_template("animais.html")
 
+@app.route('/doar-animal')
+def doar_animal():
+    return render_template("doar-animais.html")
 
 @app.route('/detalhe')
 def pagina_detalhe():

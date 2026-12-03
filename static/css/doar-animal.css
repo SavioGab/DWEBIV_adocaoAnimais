@@ -184,12 +184,22 @@
     background: #f8faf9;
 }
 
+
 #previsualizacao-fotos {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin-top: 15px;
 }
+
+.foto-preview {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid #d8e1dc;
+}
+
 
 /* BOTÕES */
 
@@ -221,14 +231,63 @@
     cursor: not-allowed;
 }
 
+
 /* ACESSIBILIDADE E RESPONSIVIDADE */
 
 [hidden] {
     display: none !important;
 }
 
-@media (max-width: 650px) {
+/* Etapas clicáveis */
+.etapas-doacao .etapa {
+    cursor: pointer;
+    font: inherit;
+    text-align: center;
+    border: none;
+}
 
+.etapas-doacao .etapa:focus-visible {
+    outline: 3px solid #333;
+    outline-offset: 3px;
+}
+
+/* CONVIVÊNCIA */
+.opcoes-convivencia {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 15px 0 25px;
+}
+
+.opcoes-convivencia label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid #dce7e1;
+    border-radius: 12px;
+    background: #fff;
+    color: #444;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.opcoes-convivencia label:hover {
+    border-color: #3b9275;
+    background: #f3faf6;
+    transform: translateY(-2px);
+}
+
+.opcoes-convivencia input {
+    width: 18px;
+    height: 18px;
+    accent-color: #3b9275;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 650px) {
     .cabecalho-doacao {
         padding: 18px 5%;
     }
@@ -254,7 +313,8 @@
         flex: 0 0 145px;
     }
 
-    .opcoes-personalidade {
+    .opcoes-personalidade,
+    .opcoes-convivencia {
         grid-template-columns: 1fr;
     }
 
