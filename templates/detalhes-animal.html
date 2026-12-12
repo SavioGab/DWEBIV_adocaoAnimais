@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Detalhes do animal - AdotaPet</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="pagina-animais pagina-detalhe">
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho-animais">
+
+        <a href="{{ url_for('home') }}" class="logo-adotapet">
+            🐾 AdotaPet
+        </a>
+
+        <a href="{{ url_for('doar_animal') }}" class="botao-doar">
+            + Colocar meu pet para adoção
+        </a>
+
+    </header>
+
+    <main class="conteudo-detalhe">
+
+        <a href="{{ url_for('pagina_animais') }}" class="link-voltar">
+            ← Voltar para os animais
+        </a>
+
+        <!-- CARREGANDO / ERRO -->
+        <div id="mensagem-detalhe" class="mensagem-animais" role="status">
+            Carregando animal...
+        </div>
+
+        <article id="detalhe-animal" class="detalhe-animal" hidden>
+
+            <!-- FOTOS -->
+            <section class="detalhe-galeria" aria-label="Fotos do animal">
+                <img id="foto-grande" class="foto-grande" alt="">
+                <div id="miniaturas" class="miniaturas"></div>
+            </section>
+
+            <!-- RESUMO -->
+            <section class="detalhe-resumo">
+
+                <span id="selo-status" class="status-disponivel"></span>
+
+                <h1 id="nome-animal"></h1>
+
+                <dl id="fatos-animal" class="lista-fatos"></dl>
+
+                <p id="anunciante" class="anunciante"></p>
+                
+
+                <!-- AÇÕES DE ADOÇÃO -->
+                <div id="acoes-adocao" class="acoes-adocao" hidden>
+                    <h2>Gostou deste animal?</h2>
+
+                    <p>
+                        Demonstre seu interesse em oferecer um novo lar para ele.
+                    </p>
+
+                    <p id="mensagem-solicitacao"
+                       class="mensagem-acao"
+                       role="status"
+                       aria-live="polite"
+                       hidden></p>
+
+                    <button type="button"
+                            id="botao-adotar"
+                            class="botao-doar botao-adotar">
+                        Quero adotar
+                    </button>
+                </div>
+
+                <!-- AÇÕES DO DONO -->
+                <div id="acoes-dono" class="acoes-dono" hidden>
+                    <h2>Gerenciar anúncio</h2>
+
+                    <p id="mensagem-acao"
+                       class="mensagem-acao"
+                       role="alert"
+                       hidden></p>
+
+                    <button type="button"
+                            id="botao-excluir"
+                            class="botao-perigo">
+                        Excluir anúncio
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- DESCRIÇÃO -->
+            <section class="detalhe-bloco">
+                <h2>Sobre</h2>
+                <p id="descricao-animal" class="texto-livre"></p>
+            </section>
+
+            <!-- SAÚDE -->
+            <section class="detalhe-bloco">
+                <h2>Saúde e cuidados</h2>
+                <dl id="saude-animal" class="lista-fatos"></dl>
+            </section>
+
+            <!-- TEMPERAMENTO -->
+            <section id="bloco-temperamento" class="detalhe-bloco" hidden>
+                <h2>Temperamento</h2>
+                <div id="temperamento-animal" class="selos-animal"></div>
+            </section>
+
+            <!-- CONVIVÊNCIA -->
+            <section class="detalhe-bloco">
+                <h2>Convivência</h2>
+                <dl id="convivencia-animal" class="lista-fatos"></dl>
+            </section>
+
+        </article>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/detalhes-animal.js') }}"></script>
+
+</body>
+</html>

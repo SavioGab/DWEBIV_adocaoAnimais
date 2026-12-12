@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Animal sem foto">
+  <rect width="400" height="300" fill="#e5f3ec"/>
+  <g fill="#2f5d50" opacity="0.85">
+    <ellipse cx="200" cy="185" rx="52" ry="42"/>
+    <ellipse cx="138" cy="135" rx="20" ry="26"/>
+    <ellipse cx="178" cy="106" rx="20" ry="26"/>
+    <ellipse cx="222" cy="106" rx="20" ry="26"/>
+    <ellipse cx="262" cy="135" rx="20" ry="26"/>
+  </g>
+  <text x="200" y="262" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#2f5d50">Sem foto</text>
+</svg>

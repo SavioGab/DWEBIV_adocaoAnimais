@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Animais disponíveis - AdotaPet</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="pagina-animais">
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho-animais">
+
+        <a href="{{ url_for('home') }}" class="logo-adotapet">
+            🐾 AdotaPet
+        </a>
+
+        <a href="{{ url_for('doar_animal') }}" class="botao-doar">
+            + Colocar meu pet para adoção
+        </a>
+
+    </header>
+
+
+    <main class="conteudo-animais">
+
+        <!-- TÍTULO -->
+        <section class="introducao-animais">
+
+            <h1>Encontre seu novo companheiro 🐾</h1>
+
+            <p>
+                Encontre animais que estão esperando por um novo lar.
+            </p>
+
+        </section>
+
+
+        <!-- PESQUISA E FILTROS -->
+        <form id="formulario-filtros" class="filtros-animais" role="search" autocomplete="off">
+
+            <div class="filtros-grade filtros-principais">
+
+                <div class="campo-pesquisa">
+                    <label for="q">Pesquisar animal</label>
+                    <input type="search" id="q" name="q" maxlength="60"
+                        placeholder="Nome, raça ou localização...">
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="especie">Espécie</label>
+                    <select id="especie" name="especie">
+                        <option value="">Todas</option>
+                        <option value="cachorro">Cachorro</option>
+                        <option value="gato">Gato</option>
+                        <option value="coelho">Coelho</option>
+                        <option value="ave">Ave</option>
+                        <option value="peixe">Peixe</option>
+                        <option value="tartaruga">Tartaruga</option>
+                        <option value="reptil">Réptil</option>
+                        <option value="roedor">Roedor</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="sexo">Sexo</label>
+                    <select id="sexo" name="sexo">
+                        <option value="">Qualquer</option>
+                        <option value="macho">Macho</option>
+                        <option value="femea">Fêmea</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="porte">Porte</label>
+                    <select id="porte" name="porte">
+                        <option value="">Qualquer</option>
+                        <option value="pequeno">Pequeno</option>
+                        <option value="medio">Médio</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="faixa_idade">Idade</label>
+                    <select id="faixa_idade" name="faixa_idade">
+                        <option value="">Qualquer</option>
+                        <option value="filhote">Filhote (menos de 1 ano)</option>
+                        <option value="jovem">Jovem (1 a 3 anos)</option>
+                        <option value="adulto">Adulto (3 a 8 anos)</option>
+                        <option value="idoso">Idoso (8 anos ou mais)</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <details class="mais-filtros">
+
+                <summary>Mais filtros</summary>
+
+                <div class="filtros-grade">
+
+                    <div class="campo-filtro">
+                        <label for="raca">Raça</label>
+                        <input type="text" id="raca" name="raca" maxlength="60"
+                            placeholder="Ex.: Labrador">
+                    </div>
+
+                    <div class="campo-filtro">
+                        <label for="cidade">Cidade</label>
+                        <input type="text" id="cidade" name="cidade" maxlength="60"
+                            placeholder="Ex.: Recife">
+                    </div>
+
+                <div class="campo-filtro">
+                    <label for="castrado">Castrado</label>
+                    <select id="castrado" name="castrado">
+                        <option value="">Qualquer</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="vacinado">Vacinado</label>
+                    <select id="vacinado" name="vacinado">
+                        <option value="">Qualquer</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="convive_criancas">Convive com crianças</label>
+                    <select id="convive_criancas" name="convive_criancas">
+                        <option value="">Qualquer</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="convive_caes">Convive com cães</label>
+                    <select id="convive_caes" name="convive_caes">
+                        <option value="">Qualquer</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="convive_gatos">Convive com gatos</label>
+                    <select id="convive_gatos" name="convive_gatos">
+                        <option value="">Qualquer</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-filtro">
+                    <label for="necessidades_especiais">Necessidades especiais</label>
+                    <select id="necessidades_especiais" name="necessidades_especiais">
+                        <option value="">Qualquer</option>
+                        <option value="sim">Com necessidades especiais</option>
+                        <option value="nao">Sem necessidades especiais</option>
+                    </select>
+                </div>
+
+                </div>
+
+            </details>
+
+            <div class="acoes-filtros">
+
+                <span id="resumo-resultado" class="resumo-resultado" aria-live="polite"></span>
+
+                <button type="button" id="limpar-filtros" class="botao-limpar-filtros">
+                    Limpar filtros
+                </button>
+
+            </div>
+
+        </form>
+
+
+        <!-- MENSAGEM DE CARREGAMENTO -->
+        <div
+            id="carregando"
+            class="mensagem-animais"
+        >
+            Carregando animais...
+        </div>
+
+
+        <!-- MENSAGEM DE ERRO -->
+        <div
+            id="erro-animais"
+            class="mensagem-animais mensagem-erro-animais"
+            hidden
+        >
+            Não foi possível carregar os animais.
+            Tente novamente.
+        </div>
+
+
+        <!-- LISTA DE ANIMAIS -->
+        <section
+            id="lista-animais"
+            class="lista-animais"
+            aria-label="Animais disponíveis para adoção"
+        >
+        </section>
+
+
+        <!-- NENHUM ANIMAL -->
+        <div
+            id="nenhum-animal"
+            class="mensagem-animais"
+            hidden
+        >
+            Nenhum animal encontrado com esses filtros.
+        </div>
+
+
+        <!-- VER MAIS -->
+        <div class="area-ver-mais">
+            <button type="button" id="ver-mais" class="botao-ver-mais" hidden>
+                Ver mais animais
+            </button>
+        </div>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/animais.js') }}"></script>
+
+</body>
+
+</html>
