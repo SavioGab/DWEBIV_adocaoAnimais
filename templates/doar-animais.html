@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastrar animal - AdotaPet</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/doar-animal.css') }}">
+</head>
+
+<body class="pagina-doar-animal">
+
+    <header class="cabecalho-doacao">
+        <a href="{{ url_for('home') }}" class="logo-adotapet">
+            🐾 AdotaPet
+        </a>
+
+        <a href="{{ url_for('home') }}" class="botao-voltar">
+            Voltar
+        </a>
+    </header>
+
+    <main class="container-doacao">
+
+        <section class="introducao-doacao">
+            <h1>Cadastre um animal para adoção 🐾</h1>
+
+            <p>
+                Preencha as informações para ajudar esse animal
+                a encontrar um novo lar.
+            </p>
+        </section>
+
+        <nav class="etapas-doacao" aria-label="Etapas do cadastro">
+            <button type="button" class="etapa ativa">1. Informações básicas</button>
+            <button type="button" class="etapa">2. Saúde</button>
+            <button type="button" class="etapa">3. Temperamento e convivência</button>
+            <button type="button" class="etapa">4. Descrição e fotos</button>
+        </nav>
+
+        <form id="formulario-doacao" novalidate>
+
+            <!-- ETAPA 1: INFORMAÇÕES BÁSICAS -->
+            <section class="etapa-formulario">
+
+                <h2>Informações básicas</h2>
+
+                <p>Conte um pouco sobre o animal. Campos com * são obrigatórios.</p>
+
+                <div class="campo-formulario">
+                    <label for="nome">Nome do animal *</label>
+                    <input type="text" id="nome" name="nome"
+                        placeholder="Ex.: Thor" maxlength="80" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="especie">Espécie *</label>
+
+                    <select id="especie" name="especie" required>
+                        <option value="">Selecione</option>
+                        <option value="cachorro">Cachorro</option>
+                        <option value="gato">Gato</option>
+                        <option value="coelho">Coelho</option>
+                        <option value="ave">Ave</option>
+                        <option value="peixe">Peixe</option>
+                        <option value="tartaruga">Tartaruga</option>
+                        <option value="reptil">Réptil</option>
+                        <option value="roedor">Roedor</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario" id="campo-raca">
+                    <label for="raca">Raça</label>
+
+                    <input type="text" id="raca" name="raca" maxlength="80"
+                        list="sugestoes-raca" autocomplete="off"
+                        placeholder="Escolha uma sugestão ou digite">
+
+                    <datalist id="sugestoes-raca"></datalist>
+                </div>
+
+                <div class="campo-formulario" id="campo-idade">
+                    <label for="idade_anos">Idade *</label>
+
+                    <div class="campo-duplo">
+                        <div>
+                            <input type="number" id="idade_anos" name="idade_anos"
+                                min="0" max="100" step="1" inputmode="numeric"
+                                placeholder="0" aria-label="Idade em anos">
+                            <span>anos</span>
+                        </div>
+
+                        <div>
+                            <input type="number" id="idade_meses" name="idade_meses"
+                                min="0" max="11" step="1" inputmode="numeric"
+                                placeholder="0" aria-label="Meses além dos anos">
+                            <span>meses</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="sexo">Sexo *</label>
+
+                    <select id="sexo" name="sexo" required>
+                        <option value="">Selecione</option>
+                        <option value="macho">Macho</option>
+                        <option value="femea">Fêmea</option>
+                        <option value="nao_informado">Não sei informar</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="porte">Porte</label>
+
+                    <select id="porte" name="porte">
+                        <option value="">Não se aplica / não sei informar</option>
+                        <option value="pequeno">Pequeno</option>
+                        <option value="medio">Médio</option>
+                        <option value="grande">Grande</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="cidade">Cidade *</label>
+                    <input type="text" id="cidade" name="cidade"
+                        placeholder="Ex.: Recife" maxlength="80" required>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="estado">Estado *</label>
+
+                    <select id="estado" name="estado" required>
+                        <option value="">Selecione</option>
+                        <option value="AC">Acre</option>
+                        <option value="AL">Alagoas</option>
+                        <option value="AP">Amapá</option>
+                        <option value="AM">Amazonas</option>
+                        <option value="BA">Bahia</option>
+                        <option value="CE">Ceará</option>
+                        <option value="DF">Distrito Federal</option>
+                        <option value="ES">Espírito Santo</option>
+                        <option value="GO">Goiás</option>
+                        <option value="MA">Maranhão</option>
+                        <option value="MT">Mato Grosso</option>
+                        <option value="MS">Mato Grosso do Sul</option>
+                        <option value="MG">Minas Gerais</option>
+                        <option value="PA">Pará</option>
+                        <option value="PB">Paraíba</option>
+                        <option value="PR">Paraná</option>
+                        <option value="PE">Pernambuco</option>
+                        <option value="PI">Piauí</option>
+                        <option value="RJ">Rio de Janeiro</option>
+                        <option value="RN">Rio Grande do Norte</option>
+                        <option value="RS">Rio Grande do Sul</option>
+                        <option value="RO">Rondônia</option>
+                        <option value="RR">Roraima</option>
+                        <option value="SC">Santa Catarina</option>
+                        <option value="SP">São Paulo</option>
+                        <option value="SE">Sergipe</option>
+                        <option value="TO">Tocantins</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+
+    <label for="telefone_contato">
+        Telefone para contato *
+    </label>
+
+    <input type="tel"
+           id="telefone_contato"
+           name="telefone_contato"
+           placeholder="Ex.: (81) 99999-9999"
+           maxlength="15"
+           pattern="[0-9]{10,11}|\([0-9]{2}\) [0-9]{4,5}-[0-9]{4}"
+           inputmode="tel"
+           title="Informe um telefone válido com DDD."
+           required>
+
+    <small class="aviso-telefone-contato">
+        Este telefone será disponibilizado somente
+        ao interessado cuja solicitação de adoção
+        você aprovar.
+    </small>
+
+</div>
+
+            </section>
+
+            <!-- ETAPA 2: SAÚDE -->
+            <section class="etapa-formulario">
+
+                <h2>Saúde e cuidados</h2>
+
+                <p>Informe os cuidados de saúde do animal. Tudo aqui é opcional.</p>
+
+                <div class="campo-formulario">
+                    <label for="vacinado">É vacinado?</label>
+
+                    <select id="vacinado" name="vacinado">
+                        <option value="nao_sei">Não sei informar</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="castrado">É castrado?</label>
+
+                    <select id="castrado" name="castrado">
+                        <option value="nao_sei">Não sei informar</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="possui_alergia">Possui alergias?</label>
+
+                    <select id="possui_alergia" name="possui_alergia">
+                        <option value="nao_sei">Não sei informar</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="necessidades_especiais">Necessidades especiais</label>
+
+                    <textarea id="necessidades_especiais" name="necessidades_especiais"
+                        maxlength="500"
+                        placeholder="Ex.: deficiência visual, está em tratamento, usa medicamento todo dia... (deixe em branco se não houver)"></textarea>
+                </div>
+
+            </section>
+
+            <!-- ETAPA 3: TEMPERAMENTO E CONVIVÊNCIA -->
+            <section class="etapa-formulario">
+
+                <h2>Temperamento e convivência</h2>
+
+                <p>Isso ajuda quem quer adotar a saber se o animal combina com a casa e a família.</p>
+
+                <h3>Temperamento</h3>
+
+                <p>Marque as características que combinam com o animal.</p>
+
+                <div class="opcoes-personalidade">
+
+        <label>
+            <input type="checkbox" name="temperamento" value="calmo">
+            Calmo
+        </label>
+
+        <label>
+            <input type="checkbox" name="temperamento" value="agitado">
+            Agitado
+        </label>
+
+        <label>
+            <input type="checkbox" name="temperamento" value="brincalhao">
+            Brincalhão
+        </label>
+
+        <label>
+            <input type="checkbox" name="temperamento" value="carinhoso">
+            Carinhoso
+        </label>
+
+        <label>
+            <input type="checkbox" name="temperamento" value="independente">
+            Independente
+        </label>
+
+        <label>
+            <input type="checkbox" name="temperamento" value="timido">
+            Tímido
+        </label>
+
+        <label>
+            <input type="checkbox" name="temperamento" value="sociavel">
+            Sociável
+        </label>
+
+        <label>
+            <input type="checkbox" name="temperamento" value="amigavel">
+            Amigável
+        </label>
+
+                </div>
+
+                <hr>
+
+                <h3>Convivência</h3>
+
+                <p>Como o animal se comporta com:</p>
+
+                <div class="convivencia-campos">
+
+                <div class="campo-formulario">
+                    <label for="convive_criancas">Convive bem com crianças?</label>
+
+                    <select id="convive_criancas" name="convive_criancas">
+                        <option value="nao_sei">Não sei informar</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="convive_caes">Convive bem com outros cães?</label>
+
+                    <select id="convive_caes" name="convive_caes">
+                        <option value="nao_sei">Não sei informar</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="convive_gatos">Convive bem com outros gatos?</label>
+
+                    <select id="convive_gatos" name="convive_gatos">
+                        <option value="nao_sei">Não sei informar</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="convive_outros_animais">Convive bem com outros animais?</label>
+
+                    <select id="convive_outros_animais" name="convive_outros_animais">
+                        <option value="nao_sei">Não sei informar</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="convive_desconhecidos">Convive bem com pessoas desconhecidas?</label>
+
+                    <select id="convive_desconhecidos" name="convive_desconhecidos">
+                        <option value="nao_sei">Não sei informar</option>
+                        <option value="sim">Sim</option>
+                        <option value="nao">Não</option>
+                    </select>
+                </div>
+
+                </div>
+
+            </section>
+
+            <!-- ETAPA 4: DESCRIÇÃO E FOTOS -->
+            <section class="etapa-formulario">
+
+                <h2>Descrição e fotos</h2>
+
+                <p>Conte como é o animal e adicione fotos.</p>
+
+                <div class="campo-formulario">
+                    <label for="descricao">Descrição e história do animal *</label>
+
+                    <textarea id="descricao" name="descricao" maxlength="3000"
+                        placeholder="Apresente o animal: jeito de ser, rotina, o que ele gosta, de onde veio, por que precisa de um novo lar..."
+                        required></textarea>
+                </div>
+
+                <div class="campo-formulario">
+                    <label for="fotos">Fotos do animal</label>
+
+                    <input type="file" id="fotos" name="fotos"
+                        accept="image/jpeg,image/png,image/webp" multiple>
+
+                    <small class="ajuda-campo">
+                        Até 5 fotos (JPG, PNG ou WEBP), de no máximo 5 MB cada.
+                        A primeira será a foto principal.
+                    </small>
+                </div>
+
+                <div id="previsualizacao-fotos"></div>
+
+            </section>
+
+            <div id="mensagem-doacao" class="mensagem-doacao" role="alert" hidden></div>
+
+            <div class="botoes-etapas">
+                <button type="button" id="voltar-etapa" disabled>
+                    Voltar
+                </button>
+
+                <button type="button" id="proxima-etapa">
+                    Próxima etapa
+                </button>
+
+                <button type="submit" id="finalizar-cadastro" hidden>
+                    Cadastrar animal
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/validacao.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/doar-animal.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AdotaPet</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         CABEÇALHO
+    =========================================== -->
+
+    <header>
+
+        <h1>🐾 AdotaPet</h1>
+
+        <nav>
+
+            <a href="{{ url_for('pagina_animais') }}">
+                Animais
+            </a>
+
+           <a href="#como-funciona">
+    Como funciona
+</a>
+
+            <div class="area-usuario">
+
+                <a
+                    href="{{ url_for('pagina_login') }}"
+                    id="botao-entrar"
+                >
+                    Entrar
+                </a>
+
+                <a
+                    href="{{ url_for('pagina_cadastro') }}"
+                    class="botao-cadastro"
+                    id="botao-cadastro"
+                >
+                    Criar conta
+                </a>
+
+                <a
+                    href="#"
+                    id="botao-perfil"
+                    aria-label="Abrir perfil"
+                    style="display: none;"
+                >
+                    Perfil
+                </a>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ==========================================
+         CONTEÚDO PRINCIPAL
+    =========================================== -->
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="hero">
+
+            <h2>
+                Encontre seu novo melhor amigo!
+            </h2>
+
+            <p>
+                Adoção responsável, um futuro melhor
+                para eles e para você.
+            </p>
+
+            <div class="busca">
+
+                <input
+                    type="text"
+                    id="busca-inicio"
+                    maxlength="60"
+                    placeholder="Procure por animal, raça ou cidade..."
+                >
+
+                <button type="button" id="botao-buscar">
+                    Buscar
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- AÇÕES PRINCIPAIS -->
+
+        <section class="acoes">
+
+            <a href="{{ url_for('pagina_animais') }}">
+                ❤️ Quero adotar
+            </a>
+
+            <a href="{{ url_for('doar_animal') }}">
+                🐾 Quero doar
+            </a>
+
+        </section>
+
+
+        <!-- ANIMAIS RECENTES (vêm do banco de dados) -->
+
+        <section class="destaques">
+
+            <div class="titulo-destaques">
+
+                <h2>
+                    Animais recentes
+                </h2>
+
+                <a href="{{ url_for('pagina_animais') }}">
+                    Ver todos
+                </a>
+
+            </div>
+
+
+            <p id="recentes-carregando" class="mensagem-recentes">
+                Carregando animais...
+            </p>
+
+            <p id="recentes-erro" class="mensagem-recentes" hidden>
+                Não foi possível carregar os animais agora.
+            </p>
+
+            <p id="recentes-vazio" class="mensagem-recentes" hidden>
+                Ainda não há animais cadastrados.
+                <a href="{{ url_for('doar_animal') }}">
+                    Cadastre o primeiro pet para adoção
+                </a>
+            </p>
+
+
+            <div id="lista-recentes" class="animais"></div>
+
+        </section>
+
+
+<!-- COMO FUNCIONA -->
+
+<section id="como-funciona" class="como-funciona">
+
+    <div class="titulo-como-funciona">
+        <h2>Como funciona o AdotaPet?</h2>
+
+        <p>
+            Conectamos animais que precisam de um lar
+            a pessoas dispostas a oferecer amor e cuidado.
+        </p>
+    </div>
+
+    <div class="caminhos-adocao">
+
+        <!-- QUERO ADOTAR -->
+
+        <div class="caminho-adocao">
+
+            <h3>❤️ Quero adotar</h3>
+
+            <div class="passo-adocao">
+                <span class="numero-passo">1</span>
+                <div>
+                    <h4>Encontre seu novo amigo</h4>
+                    <p>
+                        Explore os animais disponíveis e conheça
+                        suas características.
+                    </p>
+                </div>
+            </div>
+
+            <div class="passo-adocao">
+                <span class="numero-passo">2</span>
+                <div>
+                    <h4>Solicite a adoção</h4>
+                    <p>
+                        Acesse os detalhes do animal e clique
+                        em Quero adotar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="passo-adocao">
+                <span class="numero-passo">3</span>
+                <div>
+                    <h4>Acompanhe sua solicitação</h4>
+                    <p>
+                        Acesse seu perfil e acompanhe a resposta
+                        do anunciante.
+                    </p>
+                </div>
+            </div>
+
+            <div class="passo-adocao">
+                <span class="numero-passo">4</span>
+                <div>
+                    <h4>Entre em contato</h4>
+                    <p>
+                        Após a aprovação, você receberá o telefone
+                        de contato para combinar a adoção.
+                    </p>
+                </div>
+            </div>
+
+            <a href="{{ url_for('pagina_animais') }}"
+               class="botao-como-adotar">
+                Encontrar um pet
+            </a>
+
+        </div>
+
+        <!-- QUERO DOAR -->
+
+        <div class="caminho-adocao">
+
+            <h3>🐾 Quero doar</h3>
+
+            <div class="passo-adocao">
+                <span class="numero-passo">1</span>
+                <div>
+                    <h4>Cadastre seu pet</h4>
+                    <p>
+                        Preencha as informações do animal,
+                        adicione fotos e informe um telefone
+                        para contato.
+                    </p>
+                </div>
+            </div>
+
+            <div class="passo-adocao">
+                <span class="numero-passo">2</span>
+                <div>
+                    <h4>Receba solicitações</h4>
+                    <p>
+                        Pessoas interessadas poderão solicitar
+                        a adoção do seu pet.
+                    </p>
+                </div>
+            </div>
+
+            <div class="passo-adocao">
+                <span class="numero-passo">3</span>
+                <div>
+                    <h4>Analise os interessados</h4>
+                    <p>
+                        Acesse Meus pets anunciados no seu perfil
+                        para aceitar ou recusar solicitações.
+                    </p>
+                </div>
+            </div>
+
+            <div class="passo-adocao">
+                <span class="numero-passo">4</span>
+                <div>
+                    <h4>Combine a adoção</h4>
+                    <p>
+                        Converse com o interessado aprovado
+                        e organize uma adoção responsável.
+                    </p>
+                </div>
+            </div>
+
+            <a href="{{ url_for('doar_animal') }}"
+               class="botao-como-doar">
+                Anunciar um pet
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="aviso-adocao-responsavel">
+        <h3>💚 Adotar é um compromisso</h3>
+
+        <p>
+            Antes de adotar, certifique-se de que você pode
+            oferecer alimentação, cuidados veterinários,
+            segurança, atenção e carinho durante toda a
+            vida do animal.
+        </p>
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    <!-- ==========================================
+         PAINEL LATERAL DO PERFIL
+    =========================================== -->
+
+    <div
+        id="fundo-perfil"
+        class="fundo-perfil"
+    >
+
+        <aside
+            id="painel-perfil"
+            class="painel-perfil"
+        >
+
+            <div class="cabecalho-perfil">
+
+                <h2>
+                    Meu perfil
+                </h2>
+
+                <button
+                    type="button"
+                    id="fechar-perfil"
+                    aria-label="Fechar perfil"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- INFORMAÇÕES PESSOAIS -->
+
+            <section class="informacoes-perfil">
+
+                <h3>
+                    Informações pessoais
+                </h3>
+
+                <p>
+                    <strong>Nome:</strong>
+                    <span id="perfil-nome"></span>
+                </p>
+
+                <p>
+                    <strong>E-mail:</strong>
+                    <span id="perfil-email"></span>
+                </p>
+
+                <p>
+                    <strong>Telefone:</strong>
+                    <span id="perfil-telefone"></span>
+                </p>
+
+            </section>
+
+
+            <!-- MEUS PETS -->
+
+            <section class="opcao-perfil">
+
+                <h3>
+                    Meus pets anunciados
+                </h3>
+
+                <p id="meus-pets-vazio" class="meus-pets-vazio" hidden>
+                    Você ainda não anunciou nenhum pet.
+                </p>
+
+                <p id="meus-pets-erro" class="meus-pets-erro" hidden></p>
+
+                <ul id="meus-pets" class="meus-pets"></ul>
+
+            </section>
+
+
+            <!-- HISTÓRICO DE ADOÇÃO -->
+
+            <section class="opcao-perfil">
+
+                <h3>Meus pets adotados</h3>
+
+                <p id="adotados-vazio" class="meus-pets-vazio" hidden>
+                    Você ainda não adotou nenhum pet.
+                </p>
+
+                <ul id="meus-adotados" class="meus-pets"></ul>
+
+            </section>
+
+
+          <!-- SOLICITAÇÕES -->
+
+<section class="opcao-perfil">
+
+    <details id="painel-solicitacoes">
+
+        <summary>
+            Solicitações de adoção
+            <span id="contador-solicitacoes"
+                  class="contador-solicitacoes"
+                  hidden></span>
+        </summary>
+
+        <p id="solicitacoes-enviadas-vazio"
+           class="solicitacoes-vazias"
+           hidden>
+            Você ainda não solicitou nenhuma adoção.
+        </p>
+
+        <div id="solicitacoes-enviadas"></div>
+
+    </details>
+
+</section>
+
+
+            <!-- DESLOGAR -->
+
+            <div class="area-deslogar">
+
+                <button
+                    type="button"
+                    id="botao-deslogar"
+                >
+                    Deslogar
+                </button>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <!-- ==========================================
+         CONFIRMAÇÃO DE DESLOGAR
+    =========================================== -->
+
+    <div
+        id="fundo-confirmacao"
+        class="fundo-confirmacao"
+    >
+
+        <div class="caixa-confirmacao">
+
+            <h2>
+                Tem certeza?
+            </h2>
+
+            <p>
+                Você realmente deseja sair da sua conta?
+            </p>
+
+            <div class="botoes-confirmacao">
+
+                <button
+                    type="button"
+                    id="botao-cancelar"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="button"
+                    id="botao-confirmar"
+                >
+                    Sim, deslogar
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script>
+
+        // ==========================================
+        // ELEMENTOS
+        // ==========================================
+
+        const botaoEntrar = document.getElementById("botao-entrar");
+        const botaoCadastro = document.getElementById("botao-cadastro");
+        const botaoPerfil = document.getElementById("botao-perfil");
+
+        const fundoPerfil = document.getElementById("fundo-perfil");
+        const fecharPerfil = document.getElementById("fechar-perfil");
+
+        const perfilNome = document.getElementById("perfil-nome");
+        const perfilEmail = document.getElementById("perfil-email");
+        const perfilTelefone = document.getElementById("perfil-telefone");
+
+        const botaoDeslogar = document.getElementById("botao-deslogar");
+        const fundoConfirmacao = document.getElementById("fundo-confirmacao");
+        const botaoCancelar = document.getElementById("botao-cancelar");
+        const botaoConfirmar = document.getElementById("botao-confirmar");
+
+
+        // ==========================================
+        // VERIFICAR SE ESTÁ LOGADO
+        // (quem diz isso é o servidor, pelo cookie de sessão)
+        // ==========================================
+
+        async function verificarLogin() {
+
+            try {
+
+                const resposta = await fetch("/api/me");
+
+                if (!resposta.ok) {
+                    return;
+                }
+
+                const dados = await resposta.json();
+                const usuario = dados.usuario;
+
+                if (!usuario) {
+                    return;
+                }
+
+                // Esconde Entrar e Criar conta
+                botaoEntrar.style.display = "none";
+                botaoCadastro.style.display = "none";
+
+                // Mostra Perfil
+                botaoPerfil.style.display = "inline-flex";
+
+                perfilNome.textContent =
+                    usuario.nome || "Não informado";
+
+                perfilEmail.textContent =
+                    usuario.email || "Não informado";
+
+                perfilTelefone.textContent =
+                    usuario.telefone || "Não informado";
+
+                carregarMeusPets();
+
+            } catch (erro) {
+
+                console.error("Erro ao verificar login:", erro);
+
+            }
+
+        }
+
+        verificarLogin();
+
+
+        // ==========================================
+        // ANIMAIS RECENTES (GET /api/animais)
+        // ==========================================
+        //
+        // Tudo que vem do banco entra na página com textContent
+        // (nunca innerHTML), para ninguém injetar HTML pelo cadastro.
+
+        const listaRecentes = document.getElementById("lista-recentes");
+        const recentesCarregando = document.getElementById("recentes-carregando");
+        const recentesErro = document.getElementById("recentes-erro");
+        const recentesVazio = document.getElementById("recentes-vazio");
+
+        const IMAGEM_PADRAO = "/static/img/pet-placeholder.svg";
+
+        function criarCardRecente(animal) {
+
+            const card = document.createElement("a");
+            card.className = "animal-card";
+            card.href = "/detalhe?id=" + encodeURIComponent(animal.id);
+
+            const area = document.createElement("div");
+            area.className = "animal-imagem";
+
+            const imagem = document.createElement("img");
+            imagem.loading = "lazy";
+            imagem.decoding = "async";
+            imagem.src = animal.foto_principal || IMAGEM_PADRAO;
+            imagem.alt = "Foto de " + animal.nome;
+
+            imagem.addEventListener("error", function () {
+                this.src = IMAGEM_PADRAO;
+            }, { once: true });
+
+            area.appendChild(imagem);
+
+            const titulo = document.createElement("h3");
+            titulo.textContent = animal.nome;
+
+            const resumo = document.createElement("p");
+            resumo.textContent =
+                (animal.especie_rotulo || animal.especie) + " • " + animal.idade_texto;
+
+            card.appendChild(area);
+            card.appendChild(titulo);
+            card.appendChild(resumo);
+
+            return card;
+        }
+
+        async function carregarAnimaisRecentes() {
+
+            try {
+
+                const resposta = await fetch("/api/animais?por_pagina=4");
+
+                if (!resposta.ok) {
+                    throw new Error("Erro ao buscar animais.");
+                }
+
+                const dados = await resposta.json();
+                const animais = dados.animais || [];
+
+                recentesCarregando.hidden = true;
+                listaRecentes.replaceChildren();
+
+                animais.forEach(function (animal) {
+                    listaRecentes.appendChild(criarCardRecente(animal));
+                });
+
+                recentesVazio.hidden = animais.length > 0;
+
+            } catch (erro) {
+
+                console.error("Erro ao carregar animais recentes:", erro);
+
+                recentesCarregando.hidden = true;
+                recentesErro.hidden = false;
+            }
+        }
+
+        carregarAnimaisRecentes();
+
+
+        // ==========================================
+        // BUSCA DA PÁGINA INICIAL
+        // (leva o texto para a lista de animais)
+        // ==========================================
+
+        const campoBusca = document.getElementById("busca-inicio");
+        const botaoBuscar = document.getElementById("botao-buscar");
+
+        function buscarAnimais() {
+
+            const texto = campoBusca.value.trim();
+
+            window.location.href = texto
+                ? "/animais?q=" + encodeURIComponent(texto)
+                : "/animais";
+        }
+
+        botaoBuscar.addEventListener("click", buscarAnimais);
+
+        campoBusca.addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                buscarAnimais();
+            }
+        });
+
+
+        // ==========================================
+        // MEUS PETS ANUNCIADOS (painel do perfil)
+        // ==========================================
+
+        const listaMeusPets = document.getElementById("meus-pets");
+        const meusPetsVazio = document.getElementById("meus-pets-vazio");
+        const meusPetsErro = document.getElementById("meus-pets-erro");
+
+        function criarBotaoPet(texto, classe, aoClicar) {
+
+            const botao = document.createElement("button");
+
+            botao.type = "button";
+            botao.className = classe;
+            botao.textContent = texto;
+            botao.addEventListener("click", aoClicar);
+
+            return botao;
+        }
+
+        async function acaoNoPet(url, opcoes) {
+
+            meusPetsErro.hidden = true;
+
+            try {
+
+                const resposta = await fetch(url, opcoes);
+
+                if (!resposta.ok) {
+
+                    let dados = {};
+
+                    try { dados = await resposta.json(); } catch (e) { }
+
+                    meusPetsErro.textContent =
+                        dados.mensagem || "Não foi possível concluir a ação.";
+                    meusPetsErro.hidden = false;
+
+                    return;
+                }
+
+                carregarMeusPets();
+
+            } catch (erro) {
+
+                console.error("Erro na ação do pet:", erro);
+
+                meusPetsErro.textContent =
+                    "Não foi possível conectar ao servidor.";
+                meusPetsErro.hidden = false;
+            }
+        }
+
+        function criarItemPet(animal) {
+
+            const item = document.createElement("li");
+            item.className = "meu-pet";
+
+            const topo = document.createElement("div");
+            topo.className = "meu-pet-topo";
+
+            const link = document.createElement("a");
+            link.href = "/detalhe?id=" + encodeURIComponent(animal.id);
+            link.textContent = animal.nome;
+
+            const estado = document.createElement("span");
+            estado.className = "meu-pet-estado";
+            estado.textContent = animal.status === "DISPONIVEL"
+                ? "No ar"
+                : "Adotado";
+
+            topo.appendChild(link);
+            topo.appendChild(estado);
+            item.appendChild(topo);
+
+            const acoes = document.createElement("div");
+            acoes.className = "meu-pet-acoes";
+
+            // Pet adotado fica como registro: sem botão de excluir
+            if (animal.status === "DISPONIVEL") acoes.appendChild(criarBotaoPet(
+                "Excluir",
+                "meu-pet-botao perigo",
+                function () {
+
+                    if (!confirm("Excluir o anúncio de " + animal.nome + "? Não dá para desfazer.")) {
+                        return;
+                    }
+
+                    acaoNoPet(
+                        "/api/animais/" + encodeURIComponent(animal.id),
+                        { method: "DELETE" }
+                    );
+                }
+            ));
+
+            item.appendChild(acoes);
+
+const adocao = solicitacoesRecebidas.find(s =>
+    String(s.animal_id) === String(animal.id) && s.status === "ACEITA");
+
+if (adocao) {
+    item.appendChild(criarElementoAdocao(
+        "p", "", "Adotado por " + (adocao.interessado_nome || "não informado")));
+}
+
+item.appendChild(criarSolicitacoesDoPet(animal));
+
+return item;
+        }
+
+        async function carregarMeusPets() {
+
+            try {
+
+                const resposta = await fetch("/api/meus-animais");
+
+                if (!resposta.ok) {
+                    return;
+                }
+
+                const dados = await resposta.json();
+                const animais = dados.animais || [];
+
+                listaMeusPets.replaceChildren();
+
+                animais.forEach(function (animal) {
+                    listaMeusPets.appendChild(criarItemPet(animal));
+                });
+
+                meusPetsVazio.hidden = animais.length > 0;
+
+            } catch (erro) {
+
+                console.error("Erro ao carregar meus pets:", erro);
+            }
+        }
+
+
+// ==========================================
+// SOLICITAÇÕES DE ADOÇÃO
+// ==========================================
+
+// true = dados fictícios para testar
+// false = integração com o back-end
+
+const MODO_TESTE_ADOCAO = false;
+
+let solicitacoesRecebidas = [];
+let solicitacoesEnviadas = [];
+
+function criarElementoAdocao(tag, classe, texto) {
+
+    const el = document.createElement(tag);
+
+    if (classe) {
+        el.className = classe;
+    }
+
+    if (texto !== undefined) {
+        el.textContent = texto;
+    }
+
+    return el;
+}
+
+
+// ==========================================
+// STATUS DAS SOLICITAÇÕES
+// ==========================================
+
+function criarStatusAdocao(status) {
+
+    const rotulos = {
+        PENDENTE: "Aguardando resposta",
+        ACEITA: "Solicitação aprovada",
+        RECUSADA: "Solicitação recusada"
+    };
+
+    const selo = criarElementoAdocao(
+        "span",
+        "selo-solicitacao",
+        rotulos[status] || "Status não informado"
+    );
+
+    selo.classList.add(
+        "solicitacao-" + String(status).toLowerCase()
+    );
+
+    return selo;
+}
+
+
+// ==========================================
+// SOLICITAÇÕES RECEBIDAS POR ANIMAL
+// ==========================================
+
+function criarSolicitacoesDoPet(animal) {
+
+    const area = criarElementoAdocao(
+        "details",
+        "solicitacoes-do-pet"
+    );
+
+    const lista = solicitacoesRecebidas.filter(
+        solicitacao =>
+            String(solicitacao.animal_id) === String(animal.id)
+    );
+
+    const pendentes = lista.filter(
+        solicitacao => solicitacao.status === "PENDENTE"
+    ).length;
+
+    const titulo = criarElementoAdocao(
+        "summary",
+        "titulo-solicitacoes-pet",
+        `Solicitações recebidas (${pendentes})`
+    );
+
+    area.appendChild(titulo);
+
+    if (lista.length === 0) {
+
+        area.appendChild(
+            criarElementoAdocao(
+                "p",
+                "solicitacoes-vazias",
+                "Nenhuma solicitação recebida."
+            )
+        );
+
+        return area;
+    }
+
+    lista.forEach(solicitacao => {
+
+        const card = criarElementoAdocao(
+            "div",
+            "card-solicitacao-perfil"
+        );
+
+        const nome = criarElementoAdocao(
+            "strong",
+            "",
+            solicitacao.interessado_nome || "Interessado"
+        );
+
+        const mensagem = criarElementoAdocao(
+            "p",
+            "",
+            "Tem interesse em adotar " + animal.nome + "."
+        );
+
+        card.append(
+            nome,
+            mensagem,
+            criarStatusAdocao(solicitacao.status)
+        );
+
+        if (solicitacao.status === "PENDENTE") {
+
+            const acoes = criarElementoAdocao(
+                "div",
+                "botoes-solicitacao"
+            );
+
+            const aceitar = criarElementoAdocao(
+                "button",
+                "aceitar-solicitacao",
+                "Aceitar"
+            );
+
+            const recusar = criarElementoAdocao(
+                "button",
+                "recusar-solicitacao",
+                "Recusar"
+            );
+
+            aceitar.type = "button";
+            recusar.type = "button";
+
+            aceitar.addEventListener("click", () => {
+                responderAdocao(
+                    solicitacao,
+                    "ACEITA",
+                    card,
+                    acoes
+                );
+            });
+
+            recusar.addEventListener("click", () => {
+                responderAdocao(
+                    solicitacao,
+                    "RECUSADA",
+                    card,
+                    acoes
+                );
+            });
+
+            acoes.append(recusar, aceitar);
+
+            card.appendChild(acoes);
+        }
+
+        area.appendChild(card);
+    });
+
+    return area;
+}
+
+
+// ==========================================
+// ACEITAR OU RECUSAR
+// ==========================================
+
+async function responderAdocao(
+    solicitacao, status, card, acoes
+) {
+
+    const acao = status === "ACEITA"
+        ? "aceitar"
+        : "recusar";
+
+    if (!confirm(
+        `Deseja ${acao} esta solicitação de adoção?`
+    )) {
+        return;
+    }
+
+    const botoes = acoes.querySelectorAll("button");
+
+    botoes.forEach(botao => {
+        botao.disabled = true;
+    });
+
+    try {
+
+        if (!MODO_TESTE_ADOCAO) {
+
+            const resposta = await fetch(
+                `/api/solicitacoes-adocao/${encodeURIComponent(solicitacao.id)}`,
+                {
+                    method: "PATCH",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+
+                    body: JSON.stringify({ status })
+                }
+            );
+
+            const dados = await resposta.json()
+                .catch(() => ({}));
+
+            if (!resposta.ok) {
+
+                throw new Error(
+                    dados.mensagem ||
+                    dados.erro ||
+                    "Não foi possível responder à solicitação."
+                );
+            }
+        }
+
+        // Recarrega o perfil e a página: o pet adotado sai da vitrine
+        await carregarSolicitacoesAdocao();
+        await carregarMeusPets();
+        await carregarAnimaisRecentes();
+
+    } catch (erro) {
+
+        alert(erro.message);
+
+    } finally {
+
+        botoes.forEach(botao => {
+            botao.disabled = false;
+        });
+    }
+}
+
+
+// ==========================================
+// SOLICITAÇÕES ENVIADAS
+// ==========================================
+
+function desenharAdotados() {
+
+    const lista = document.getElementById("meus-adotados");
+    const adotados = solicitacoesEnviadas.filter(s => s.status === "ACEITA");
+
+    lista.replaceChildren(...adotados.map(s => {
+
+        const item = criarElementoAdocao("li", "meu-pet");
+        const topo = criarElementoAdocao("div", "meu-pet-topo");
+        const link = criarElementoAdocao("a", "", s.animal_nome);
+
+        link.href = "/detalhe?id=" + encodeURIComponent(s.animal_id);
+        topo.append(link, criarElementoAdocao("span", "meu-pet-estado", "Adotado"));
+        item.append(topo, criarElementoAdocao(
+            "p", "", "Anunciado por " + (s.anunciante_nome || "não informado")));
+
+        return item;
+    }));
+
+    document.getElementById("adotados-vazio").hidden = adotados.length > 0;
+}
+
+function desenharSolicitacoesEnviadas() {
+
+    const area = document.getElementById(
+        "solicitacoes-enviadas"
+    );
+
+    const vazio = document.getElementById(
+        "solicitacoes-enviadas-vazio"
+    );
+
+    const contador = document.getElementById(
+        "contador-solicitacoes"
+    );
+
+    area.replaceChildren();
+
+    vazio.hidden = solicitacoesEnviadas.length > 0;
+
+    const respondidas = solicitacoesEnviadas.filter(
+        solicitacao =>
+            solicitacao.status === "ACEITA" ||
+            solicitacao.status === "RECUSADA"
+    ).length;
+
+    contador.textContent = respondidas;
+    contador.hidden = respondidas === 0;
+
+    solicitacoesEnviadas.forEach(solicitacao => {
+
+        const card = criarElementoAdocao(
+            "div",
+            "card-solicitacao-perfil"
+        );
+
+        const nome = criarElementoAdocao(
+            "strong",
+            "",
+            solicitacao.animal_nome
+        );
+
+        card.append(
+            nome,
+            criarStatusAdocao(solicitacao.status)
+        );
+
+        if (solicitacao.status === "PENDENTE") {
+
+            card.appendChild(
+                criarElementoAdocao(
+                    "p",
+                    "",
+                    "Sua solicitação foi enviada. Aguarde a resposta do anunciante."
+                )
+            );
+        }
+
+        if (solicitacao.status === "ACEITA") {
+
+            card.appendChild(
+                criarElementoAdocao(
+                    "p",
+                    "mensagem-adocao-aprovada",
+                    "Parabéns! Sua solicitação de adoção foi aprovada!"
+                )
+            );
+
+            card.appendChild(
+                criarElementoAdocao(
+                    "p",
+                    "",
+                    "Entre em contato com o anunciante para combinar a adoção."
+                )
+            );
+
+            const contato = criarElementoAdocao(
+                "div",
+                "contato-anunciante"
+            );
+
+            contato.appendChild(
+                criarElementoAdocao(
+                    "p",
+                    "",
+                    "Anunciante: " +
+                    (solicitacao.anunciante_nome || "Não informado")
+                )
+            );
+
+            contato.appendChild(
+                criarElementoAdocao(
+                    "p",
+                    "",
+                    "Telefone: " +
+                    (solicitacao.anunciante_telefone || "Não informado")
+                )
+            );
+
+            card.appendChild(contato);
+        }
+
+        if (solicitacao.status === "RECUSADA") {
+
+            card.appendChild(
+                criarElementoAdocao(
+                    "p",
+                    "",
+                    "O anunciante não aceitou sua solicitação de adoção."
+                )
+            );
+        }
+
+        if (solicitacao.animal_id && !MODO_TESTE_ADOCAO) {
+
+            const link = criarElementoAdocao(
+                "a",
+                "link-solicitacao-animal",
+                "Ver animal"
+            );
+
+            link.href = "/detalhe?id=" +
+                encodeURIComponent(solicitacao.animal_id);
+
+            card.appendChild(link);
+        }
+
+        area.appendChild(card);
+    });
+}
+
+
+// ==========================================
+// CARREGAR SOLICITAÇÕES
+// ==========================================
+
+async function carregarSolicitacoesAdocao() {
+
+    try {
+
+        if (MODO_TESTE_ADOCAO) {
+
+            solicitacoesEnviadas = [
+                {
+                    id: 101,
+                    animal_nome: "Luna",
+                    status: "PENDENTE"
+                },
+                {
+                    id: 102,
+                    animal_nome: "Thor",
+                    status: "ACEITA",
+                    anunciante_nome: "João Silva",
+                    anunciante_telefone: "(81) 9XXXX-XXXX"
+                },
+                {
+                    id: 103,
+                    animal_nome: "Mel",
+                    status: "RECUSADA"
+                }
+            ];
+
+            solicitacoesRecebidas = [];
+
+        } else {
+
+            const resposta = await fetch(
+                "/api/solicitacoes-adocao",
+                {
+                    headers: {
+                        "Accept": "application/json"
+                    }
+                }
+            );
+
+            if (!resposta.ok) {
+
+                throw new Error(
+                    "Não foi possível carregar as solicitações."
+                );
+            }
+
+            const dados = await resposta.json();
+
+            solicitacoesRecebidas =
+                dados.recebidas || [];
+
+            solicitacoesEnviadas =
+                dados.enviadas || [];
+        }
+
+        desenharSolicitacoesEnviadas();
+        desenharAdotados();
+
+    } catch (erro) {
+
+        console.error(
+            "Erro nas solicitações:",
+            erro
+        );
+
+        document.getElementById(
+            "solicitacoes-enviadas"
+        ).textContent = erro.message;
+    }
+}
+
+
+        // ==========================================
+        // PAINEL DO PERFIL
+        // ==========================================
+
+        async function abrirPainelPerfil() {
+
+    fundoPerfil.style.display = "block";
+
+    await carregarSolicitacoesAdocao();
+
+    await carregarMeusPets();
+}
+
+        function fecharPainelPerfil() {
+            fundoPerfil.style.display = "none";
+        }
+
+        botaoPerfil.addEventListener("click", function (event) {
+            event.preventDefault();
+            abrirPainelPerfil();
+        });
+
+        fecharPerfil.addEventListener("click", fecharPainelPerfil);
+
+        // Clicar fora do painel fecha
+        fundoPerfil.addEventListener("click", function (event) {
+            if (event.target === fundoPerfil) {
+                fecharPainelPerfil();
+            }
+        });
+
+
+        // ==========================================
+        // LOGOUT
+        // ==========================================
+
+        botaoDeslogar.addEventListener("click", function () {
+            fundoConfirmacao.style.display = "flex";
+        });
+
+        botaoCancelar.addEventListener("click", function () {
+            fundoConfirmacao.style.display = "none";
+        });
+
+        botaoConfirmar.addEventListener("click", async function () {
+
+            botaoConfirmar.disabled = true;
+
+            try {
+
+                await fetch("/api/logout", { method: "POST" });
+
+            } catch (erro) {
+
+                console.error("Erro ao deslogar:", erro);
+
+            }
+
+            window.location.href = "/";
+
+        });
+
+    </script>
+
+</body>
+
+</html>
